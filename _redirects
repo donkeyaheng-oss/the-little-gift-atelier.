@@ -1,0 +1,7 @@
+/api/gifts                        /.netlify/functions/gifts-create 200!
+/api/gifts/:id/media/upload-url   /.netlify/functions/gifts-media-upload?id=:id&action=upload-url 200!
+/api/gifts/:id/media/confirm      /.netlify/functions/gifts-media-upload?id=:id&action=confirm 200!
+/api/gifts/:id/media              /.netlify/functions/gifts-media-upload?id=:id 200!
+/api/gifts/:id/edit               /.netlify/functions/gifts-verify-token?id=:id 200!
+/api/gifts/:id                    /.netlify/functions/gifts-by-id?id=:id 200!
+/*                                /index.html 200

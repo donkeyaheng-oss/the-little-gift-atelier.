@@ -1,0 +1,6 @@
+{
+  "name": "The Little Gift Atelier",
+  "description": "An interactive digital gifting studio for personalized flower bouquets, wax-sealed love letters, framed photo albums, music, and 3D animated gift boxes shared via a unique link.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

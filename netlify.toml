@@ -1,0 +1,58 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Route gift API requests to secure server-side Netlify Functions
+# (MUST appear before the SPA fallback redirect)
+[[redirects]]
+  from = "/api/gifts"
+  to = "/.netlify/functions/gifts-create"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gifts/:id/media/upload-url"
+  to = "/.netlify/functions/gifts-media-upload?id=:id&action=upload-url"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gifts/:id/media/confirm"
+  to = "/.netlify/functions/gifts-media-upload?id=:id&action=confirm"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gifts/:id/media"
+  to = "/.netlify/functions/gifts-media-upload?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gifts/:id/edit"
+  to = "/.netlify/functions/gifts-verify-token?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gifts/:id"
+  to = "/.netlify/functions/gifts-by-id?id=:id"
+  status = 200
+  force = true
+
+# SPA fallback for direct /gift/:id and /create routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"

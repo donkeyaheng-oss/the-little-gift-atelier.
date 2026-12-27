@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-body: "Lora", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-vibes: "Great Vibes", cursive;
+  --font-dancing: "Dancing Script", cursive;
+  --font-caveat: "Caveat", cursive;
+  --color-ivory: #faf6f1;
+  --color-champagne: #f3e8da;
+  --color-blush: #f6e4e1;
+  --color-rose: #c88a91;
+  --color-burgundy: #632638;
+  --color-sage: #5d7a68;
+  --color-lavender: #b6a6ca;
+  --color-gold: #c59b4e;
+  --color-espresso: #2d1f23;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf6f1;
+    color: #2d1f23;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #faf6f1;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c59b4e;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-body {
+  font-family: var(--font-serif-body);
+}
+.font-script {
+  font-family: var(--font-script);
+}
+.font-vibes {
+  font-family: var(--font-vibes);
+}
+.font-dancing {
+  font-family: var(--font-dancing);
+}
+.font-caveat {
+  font-family: var(--font-caveat);
+}
+
+.atelier-paper-grain {
+  background-image: radial-gradient(rgba(99, 38, 56, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.deckle-shadow {
+  box-shadow:
+    0 24px 60px -18px rgba(45, 31, 35, 0.16),
+    0 2px 6px rgba(45, 31, 35, 0.05);
+}
+
+@keyframes atelierFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+@keyframes atelierShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes atelierTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-atelier-float {
+  animation: atelierFloat 6s ease-in-out infinite;
+}
+
+.animate-atelier-twinkle {
+  animation: atelierTwinkle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atelier-float,
+  .animate-atelier-twinkle {
+    animation: none !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 38, 56, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 38, 56, 0.38);
+}
+
+/* Range sliders styled softly for the Atelier */
+input[type="range"].atelier-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(99, 38, 56, 0.16);
+  outline: none;
+}
+input[type="range"].atelier-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #632638;
+  border: 2px solid #faf6f1;
+  box-shadow: 0 2px 6px rgba(45, 31, 35, 0.25);
+  cursor: pointer;
+}
+input[type="range"].atelier-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #632638;
+  border: 2px solid #faf6f1;
+  box-shadow: 0 2px 6px rgba(45, 31, 35, 0.25);
+  cursor: pointer;
+}
